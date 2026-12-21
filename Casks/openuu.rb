@@ -1,9 +1,9 @@
 cask "openuu" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.12.3"
-  sha256 arm:   "17a6c3d86abfa6d97a2ae2cc927d07613ac0cf8b35c81d618799497defe00e99",
-         intel: "1db9437f3c412f677e6f7207e528a6e55135d3689d694bb56e865f0a027519db"
+  version "0.12.5"
+  sha256 arm:   "c8c8b01cf71f806059802be34a973fdc65b2eee30c663047f51c8bc061d795a1",
+         intel: "08cfe49e6a574c10bf040b9ded1741f807aca894be2add810d67f03e1f245130"
 
   url "https://github.com/onekb/OpenUU/releases/download/v#{version}/OpenUU-v#{version}-macOS-#{arch}.dmg"
   name "OpenUU"
