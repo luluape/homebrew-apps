@@ -1,1 +1,16 @@
-{"openuu":["onekb/OpenUU","OpenUU","OpenUU-v{version}-macOS-{arch}.dmg"]}
+{
+  "openuu": [
+    "onekb/OpenUU",
+    "OpenUU",
+    "OpenUU-v{version}-macOS-{arch}.dmg"
+  ],
+  "tailremote": [
+    "LewisOrton/tailremote",
+    "TailRemote",
+    "TailRemote-{version}-{arch}.dmg",
+    {
+      "arm_only": true,
+      "macos": "ventura"
+    }
+  ]
+}

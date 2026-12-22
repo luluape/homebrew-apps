@@ -2,31 +2,39 @@ import json, re, urllib.request
 from pathlib import Path
 
 def render(token, spec, release):
-    repo, name, pattern = spec
+    repo, name, pattern = spec[:3]
+    options = spec[3] if len(spec) == 4 else {}
+    arm_only = options.get("arm_only", False)
+    macos = options.get("macos")
+    architectures = ("arm64",) if arm_only else ("arm64", "x86_64")
     tag = release["tag_name"]
     if release["draft"] or release["prerelease"] or not re.fullmatch(r"v[0-9]+(?:\.[0-9]+)+", tag):
         raise ValueError(tag)
     version = tag[1:]
     base = f"https://github.com/{repo}"
     hashes = []
-    for arch in ("arm64", "x86_64"):
+    for arch in architectures:
         filename = pattern.format(version=version, arch=arch)
         asset, = [x for x in release["assets"] if x["name"] == filename]
         if asset["browser_download_url"] != f"{base}/releases/download/{tag}/{filename}" or not re.fullmatch("sha256:[a-f0-9]{64}", asset.get("digest") or ""):
             raise ValueError(filename)
         hashes.append(asset["digest"][7:])
-    file = pattern.format(version="#{version}", arch="#{arch}")
+    file = pattern.format(version="#{version}", arch="arm64" if arm_only else "#{arch}")
+    arch_line = "" if arm_only else '  arch arm: "arm64", intel: "x86_64"\n\n'
+    sha_lines = f'  sha256 "{hashes[0]}"' if arm_only else f'  sha256 arm:   "{hashes[0]}",\n         intel: "{hashes[1]}"'
+    requirements = "  depends_on arch: :arm64\n" if arm_only else ""
+    if macos:
+        requirements += f"  depends_on macos: :{macos}\n"
+    if requirements:
+        requirements = "\n" + requirements
     return f'''cask "{token}" do
-  arch arm: "arm64", intel: "x86_64"
-
-  version "{version}"
-  sha256 arm:   "{hashes[0]}",
-         intel: "{hashes[1]}"
+{arch_line}  version "{version}"
+{sha_lines}
 
   url "{base}/releases/download/v#{{version}}/{file}"
   name "{name}"
   homepage "{base}"
-
+{requirements}
   app "{name}.app"
 end
 '''
