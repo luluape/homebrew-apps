@@ -12,5 +12,17 @@
       "arm_only": true,
       "macos": "ventura"
     }
+  ],
+  "gridplayer": [
+    "vzhd1701/gridplayer",
+    "GridPlayer",
+    "GridPlayer.{version}_{arch}.dmg",
+    {
+      "macos": "sonoma",
+      "arch_names": {
+        "arm64": "arm64",
+        "x86_64": "intel64"
+      }
+    }
   ]
 }
