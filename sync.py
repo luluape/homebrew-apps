@@ -20,7 +20,7 @@ def render(token, spec, release):
         if asset["browser_download_url"] != f"{base}/releases/download/{tag}/{filename}" or not re.fullmatch("sha256:[a-f0-9]{64}", asset.get("digest") or ""):
             raise ValueError(filename)
         hashes.append(asset["digest"][7:])
-    file = pattern.format(version="#{version}", arch="#{arch}")
+    file = pattern.format(version="#{version}", arch="arm64" if arm_only else "#{arch}")
     if arm_only:
         arch_line = ""
         sha_lines = f'  sha256 "{hashes[0]}"'
