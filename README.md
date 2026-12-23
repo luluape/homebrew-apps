@@ -10,12 +10,12 @@
 
 ## 安装
 
-\`\`\`sh
+```sh
 brew tap luluape/apps
 brew install --cask luluape/apps/openuu
 brew install --cask luluape/apps/tailremote
 brew install --cask luluape/apps/gridplayer
-\`\`\`
+```
 
 若已手动安装应用，请先退出应用并备份原有的 .app，避免目标路径冲突。
 
@@ -25,12 +25,12 @@ GridPlayer 的 DMG 未签名，首次启动时需要按 macOS 提示手动允许
 
 ## 更新
 
-\`\`\`sh
+```sh
 brew update
 brew upgrade --cask luluape/apps/openuu
 brew upgrade --cask luluape/apps/tailremote
 brew upgrade --cask luluape/apps/gridplayer
-\`\`\`
+```
 
 [Sync apps](https://github.com/luluape/homebrew-apps/actions/workflows/sync-apps.yml) 每 6 小时检查一次上游，也可以手动运行。工作流仅更新仓库，Mac 上的应用由 brew upgrade 升级。
 
